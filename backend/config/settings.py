@@ -110,6 +110,13 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 # Optional S3-compatible Object Storage (Supabase Storage / Cloudflare R2 / AWS S3)
 USE_S3_STORAGE = os.environ.get("USE_S3_STORAGE", "False").lower() in ("1", "true", "yes")
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+if IS_VERCEL:
+    WHITENOISE_USE_FINDERS = True
+    _STATICFILES_BACKEND = "django.contrib.staticfiles.storage.StaticFilesStorage"
+else:
+    _STATICFILES_BACKEND = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+
 if USE_S3_STORAGE:
     STORAGES = {
         "default": {
@@ -126,7 +133,7 @@ if USE_S3_STORAGE:
             },
         },
         "staticfiles": {
-            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+            "BACKEND": _STATICFILES_BACKEND,
         },
     }
 else:
@@ -135,7 +142,7 @@ else:
             "BACKEND": "django.core.files.storage.FileSystemStorage",
         },
         "staticfiles": {
-            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+            "BACKEND": _STATICFILES_BACKEND,
         },
     }
 
