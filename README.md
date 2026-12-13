@@ -60,14 +60,14 @@ Tugas 2 — Pemrograman Web berbasis Framework (TIF1336): Membangun Website PRM/
 ┌──────────────────────────────────────────────────────────────────────┐
 │  Frontend (Vite + React SPA)                                         │
 │  Platform : Vercel                                                   │
-│  Domain   : https://www.rezadp.my.id                                 │
+│  Domain   : https://masjid-al-mujahidin.rezadp.my.id                 │
 └──────────────────────────────────┬───────────────────────────────────┘
                                    │ REST API (JSON + Bearer JWT)
                                    ▼
 ┌──────────────────────────────────────────────────────────────────────┐
 │  Backend API (Django 6.x + Django REST Framework)                    │
 │  Platform : Vercel (Serverless Python)                               │
-│  Domain   : https://website-prm-aum.vercel.app                       │
+│  Domain   : https://api-masjid-al-mujahidin.rezadp.my.id             │
 └───────────────┬──────────────────────────────────┬───────────────────┘
                 │ PostgreSQL (SSL)                 │ S3 Protocol
                 ▼                                  ▼
@@ -107,10 +107,8 @@ Tugas 2 — Pemrograman Web berbasis Framework (TIF1336): Membangun Website PRM/
 
 | Tipe Record | Name / Host | Value / Target | TTL | Keterangan |
 |---|---|---|---|---|
-| `CNAME` | `www` | `cname.vercel-dns.com` | Auto / 3600 | Mengarahkan `www.rezadp.my.id` ke deployment Frontend Vercel |
-| `A` / `ALIAS` | `@` *(opsional)* | `76.76.21.21` *(sesuaikan dengan dashboard Vercel)* | Auto / 3600 | Mengarahkan root domain `rezadp.my.id` ke Vercel |
-
-*(Sesuaikan isi tabel DNS di atas jika Anda menambahkan record lain di dashboard registrar/DNS Anda).*
+| `CNAME` | `masjid-al-mujahidin` | `cname.vercel-dns.com` | Auto / 3600 | Mengarahkan `masjid-al-mujahidin.rezadp.my.id` ke deployment Frontend Vercel |
+| `CNAME` | `api-masjid-al-mujahidin` | `cname.vercel-dns.com` | Auto / 3600 | Mengarahkan `api-masjid-al-mujahidin.rezadp.my.id` ke deployment Backend Vercel |
 
 ---
 
