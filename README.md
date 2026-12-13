@@ -85,11 +85,11 @@ Tugas 2 — Pemrograman Web berbasis Framework (TIF1336): Membangun Website PRM/
 ## URL Produksi & Pemilihan Platform
 
 ### Daftar URL Produksi
-- **Frontend (Domain Kustom):** https://www.rezadp.my.id
-- **Backend REST API:** https://website-prm-aum.vercel.app/api/
-- **Dokumentasi API (Swagger UI):** https://website-prm-aum.vercel.app/api/docs/
-- **OpenAPI Schema:** https://website-prm-aum.vercel.app/api/schema/
-- **Django Admin:** https://website-prm-aum.vercel.app/admin/
+- **Frontend (Domain Kustom):** https://masjid-al-mujahidin.rezadp.my.id/
+- **Backend REST API:** https://api-masjid-al-mujahidin.rezadp.my.id
+- **Dokumentasi API (Swagger UI):** https://api-masjid-al-mujahidin.rezadp.my.id//api/docs/
+- **OpenAPI Schema:** https://api-masjid-al-mujahidin.rezadp.my.id//api/schema/
+- **Django Admin:** https://api-masjid-al-mujahidin.rezadp.my.id/admin
 
 ### Alasan Pemilihan Platform
 1. **Vercel (Frontend & Backend):** Mendukung deployment otomatis langsung dari monorepo GitHub (`frontend/` dan `backend/`), menyediakan sertifikat SSL/HTTPS gratis, CDN global yang cepat untuk aset statis Vite + React, serta mendukung runtime Python serverless untuk menjalankan aplikasi Django + DRF tanpa biaya server bulanan.
@@ -99,9 +99,9 @@ Tugas 2 — Pemrograman Web berbasis Framework (TIF1336): Membangun Website PRM/
 
 ## Informasi Domain & Konfigurasi DNS
 
-- **Nama Domain:** `rezadp.my.id` (Subdomain aktif: `www.rezadp.my.id`)
-- **Registrar:** *(Isi nama registrar tempat membeli domain, mis. Niagahoster / Rumahweb / Domainesia / IDCloudHost)*
-- **Nameserver / Pengelola DNS:** *(Isi pengelola DNS, mis. DNS Registrar / Cloudflare / Vercel DNS)*
+- **Nama Domain:** `rezadp.my.id` (Subdomain aktif: `https://masjid-al-mujahidin.rezadp.my.id/`)
+- **Registrar:** `IDwebhost`
+- **Nameserver / Pengelola DNS:** `IDwebhost`
 
 ### Tabel Record DNS
 
@@ -124,19 +124,14 @@ Konfigurasi lengkap tanpa nilai rahasia tersedia pada template [`backend/.env.ex
 |---|---|
 | `SECRET_KEY` | Kunci rahasia kriptografi Django (wajib diisi nilai acak kuat di produksi) |
 | `DEBUG` | `True` saat pengembangan lokal, wajib `False` di produksi |
-| `ALLOWED_HOSTS` | Hostname yang diizinkan melayani Django, mis. `website-prm-aum.vercel.app,localhost,127.0.0.1` |
-| `CSRF_TRUSTED_ORIGINS` | Origin tepercaya untuk CSRF Django Admin, mis. `https://www.rezadp.my.id,https://*.vercel.app` |
-| `CORS_ALLOWED_ORIGINS` | Daftar domain frontend yang diizinkan mengakses API, mis. `https://www.rezadp.my.id,http://localhost:3000` |
-| `DATABASE_URL` | Connection string PostgreSQL Supabase di produksi (kosongkan di lokal untuk menggunakan SQLite) |
-| `AWS_ACCESS_KEY_ID` / `SUPABASE_S3_ACCESS_KEY` | Access key untuk koneksi S3 Supabase Storage *(sesuaikan nama variabel di `.env.example`)* |
-| `AWS_SECRET_ACCESS_KEY` / `SUPABASE_S3_SECRET_KEY` | Secret key untuk koneksi S3 Supabase Storage |
-| `AWS_STORAGE_BUCKET_NAME` | Nama bucket media di Supabase Storage |
-| `AWS_S3_ENDPOINT_URL` | Endpoint S3 Supabase Storage |
+| `ALLOWED_HOSTS` | Hostname yang diizinkan melayani Django, `.vercel.app,.reza.my.id` |
+| `CSRF_TRUSTED_ORIGINS` | Origin tepercaya untuk CSRF Django Admin, `https://*.rezadp.my.id,https://*.vercel.app` |
+| `CORS_ALLOWED_ORIGINS` | Daftar domain frontend yang diizinkan mengakses API, `https://masjid-al-mujahidin.rezadp.my.id` |
 
 #### 2. Frontend (`frontend/.env` & Vercel Frontend Environment Variables)
 | Variabel | Keterangan |
 |---|---|
-| `VITE_API_URL` | Base URL backend API (lokal: `http://localhost:8000`, produksi: `https://website-prm-aum.vercel.app`) |
+| `VITE_API_URL` | Base URL backend API (lokal: `http://localhost:8000`, produksi: `https://api-masjid-al-mujahidin.rezadp.my.id/`) |
 
 ### Penyimpanan Token Autentikasi (JWT)
 - **Lokasi Penyimpanan:** Token JWT disimpan di **`localStorage`** browser pada key `mujahidin_access_token` dan `mujahidin_refresh_token`, lalu dikirim pada setiap permintaan endpoint terproteksi melalui HTTP header `Authorization: Bearer <token>`.
